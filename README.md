@@ -1,6 +1,6 @@
 # Grocery retail sales by outlet and assortment
 
-**Saurabh Malik** · [Analytics portfolio](https://github.com/Galilio1208/ecommerce-dashboard/tree/main/portfolio) · [MRI capacity planning](https://github.com/Galilio1208/ecommerce-dashboard/tree/main/portfolio/hospital-capacity-review) · [Grid peak response](https://github.com/Galilio1208/ecommerce-dashboard/tree/main/portfolio/grid-peak-planning)
+**Saurabh Malik** · [Analytics portfolio](https://github.com/Galilio1208) · [MRI capacity planning](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics) · [Grid peak response](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics)
 
 [Python notebook](Blinkit_Sales_Analysis%20.ipynb) · [Source workbook](BlinkIT%20Grocery%20Data.xlsx) · [Dependencies](requirements.txt)
 
