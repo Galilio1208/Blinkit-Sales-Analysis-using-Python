@@ -1,5 +1,7 @@
 # Blinkit grocery sales and assortment review
 
+[![Verify analysis](https://github.com/Galilio1208/Blinkit-Sales-Analysis-using-Python/actions/workflows/analysis.yml/badge.svg?branch=main)](https://github.com/Galilio1208/Blinkit-Sales-Analysis-using-Python/actions/workflows/analysis.yml) · [Portfolio](https://galilio1208.github.io/Galilio1208/)
+
 **[Saurabh Malik](https://github.com/Galilio1208)** · [Executed notebook](Blinkit_Sales_Analysis.ipynb) · [Source workbook](BlinkIT%20Grocery%20Data.xlsx) · [Tier results](outputs/tier_comparison.csv) · [Category results](outputs/category_comparison.csv)
 
 **Should Tier 3 get a wider assortment?** Hold that decision. Tier 3 leads Tier 1 by 40.35% on the sum of `Sales`. It also has four outlets to Tier 1’s three and 962 more listings. When each tier gets the same product mix and each product counts equally, all three averages round to 140.63.
