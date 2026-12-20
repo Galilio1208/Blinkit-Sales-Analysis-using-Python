@@ -1,39 +1,40 @@
-# Grocery retail sales by outlet and assortment
+# Blinkit grocery sales and assortment review
 
-**Saurabh Malik** · [Analytics portfolio](https://github.com/Galilio1208) · [MRI capacity planning](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics) · [Grid peak response](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics)
+**[Saurabh Malik](https://github.com/Galilio1208)** · [Executed notebook](Blinkit_Sales_Analysis.ipynb) · [Source workbook](BlinkIT%20Grocery%20Data.xlsx) · [Tier results](outputs/tier_comparison.csv) · [Category results](outputs/category_comparison.csv)
 
-[Python notebook](Blinkit_Sales_Analysis%20.ipynb) · [Source workbook](BlinkIT%20Grocery%20Data.xlsx) · [Dependencies](requirements.txt)
+**Should Tier 3 get a wider assortment?** Hold that decision. Tier 3 leads Tier 1 by 40.35% on the sum of `Sales`. It also has four outlets to Tier 1’s three and 962 more listings. When each tier gets the same product mix and each product counts equally, all three averages round to 140.63.
 
-## Does Tier 3 sell more per listing?
+![Tier 3 has 3,350 listings against 2,388 in Tier 1. All tiers average 140.63 on the same 1,259 products.](Images/tier_comparison.png)
 
-Tier 3 has the highest total sales in this dataset. Its average per item and outlet combination is almost identical to Tier 1 and Tier 2. **The difference in totals largely reflects how many item and outlet combinations appear in each tier.**
+## What explains the difference?
 
-| Outlet tier | Item and outlet pairs | Total sales | Sales per pair |
-| --- | ---: | ---: | ---: |
-| Tier 1 | 2,388 | 336,397.81 | 140.87 |
-| Tier 2 | 2,785 | 393,150.65 | 141.17 |
-| Tier 3 | 3,350 | 472,133.03 | 140.94 |
+The workbook contains **8,523 unique item and outlet pairs** across 1,559 products and ten outlets. Each pair counts as one listing. Units sold and transaction counts are unavailable.
 
-The workbook contains 8,523 unique item and outlet pairs, 1,559 item identifiers and ten outlets. A row describes one pair. Transaction counts, units sold and time on shelf would require additional data.
+- **Listing count.** At Tier 1’s average, the 962 additional listings account for 135,517.04 of the 135,735.22 difference. The change in the mean accounts for the remaining 218.18. This breakdown attributes 99.84% of the gap to the listing count.
+- **Assortment.** The analysis averages each product across outlets in its tier and gives equal weight to the 1,259 products present in all three tiers. The largest difference between tier averages is below 0.01.
+- **Store format.** Restricting the comparison to Supermarket Type1 leaves 743 shared products. The tier averages differ by less than 0.04, although only one Tier 3 outlet has that format.
 
-![Total sales by grocery category](Images/total_sales_item_type.png)
+## Verify the sales measure first
 
-## Implications for the category team
+Of 1,550 products carried in multiple outlets, the largest within-product range in `Sales` is just 4.00. The median range is 2.90. Product means account for 99.97% of the variation in this sample. The workbook supplies no definition, transaction dates or currency. A price field could produce this pattern. Confirm the definition with the source owner and reconcile it against receipts before reporting revenue or estimating demand.
 
-Fruit and vegetables lead on total sales at 178,124.08 across 1,232 pairs. Snack foods follow at 175,433.92 across 1,200 pairs and have slightly higher sales per pair. Test a wider assortment in comparable stores and track incremental gross profit, stockouts and waste before changing shelf space.
+The notebook also flags **three outlet IDs with conflicting store sizes** and isolates them in the [size comparison](Images/sales_by_outlet_size.png). It retains rows with missing weights and excludes household, hygiene and unclassified items from the [fat-content comparison](Images/fat_content_by_outlet_tier_for_totalsales.png). [Opening years](Images/total_sales_by_outlet_establishment.png) group stores by vintage and cannot establish sales growth.
 
-Explore [outlet size](Images/sales_by_outlet_size.png), [establishment year](Images/total_sales_by_outlet_establishment.png), [fat content](Images/total_sales_distribution_by_fatcontent.png) and [fat content by tier](Images/fat_content_by_outlet_tier_for_totalsales.png). Differences by establishment year may also reflect store type and size.
+## What the category team could test
 
-## Reproduce the comparison
+[Fruit and vegetables](Images/total_sales_item_type.png) lead on total Sales at 178,124.08 across 1,232 listings. Snack foods follow at 175,433.92 across 1,200 listings and average slightly more per listing. Both categories contain 220 distinct products.
 
-Install the notebook dependencies with `python -m pip install -r requirements.txt openpyxl`. Launch Jupyter in the repository folder and replace the original machine-specific path in the import cell with the local workbook name.
+After verifying the metric, pair stores with similar formats, footfall and baseline sales. Randomly assign one store per pair to test a wider range. Compare changes in gross profit per store-week after waste, markdowns and substitution. Track stockouts alongside profit and expand only if the gain covers rollout costs without reducing service.
 
-```python
-import pandas as pd
+## Run the analysis
 
-df = pd.read_excel("BlinkIT Grocery Data.xlsx")
-assert not df.duplicated(["Item Identifier", "Outlet Identifier"]).any()
-print(df.groupby("Outlet Location Type")["Sales"].agg(["count", "sum", "mean"]))
+Tested with Python 3.12. From the repository root, create an environment and execute the notebook with the [pinned dependencies](requirements.txt).
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.record_timing=False Blinkit_Sales_Analysis.ipynb
 ```
 
-The notebook also standardises fat-content labels and explores sales and average ratings using pandas, Matplotlib and Seaborn.
+On Windows PowerShell use `.venv\Scripts\Activate.ps1` for activation. The notebook checks listing uniqueness, valid ratings, stable outlet attributes, totals and matched-product counts. It regenerates six charts in [Images](Images/) and two CSV summaries in [outputs](outputs/) from the included workbook. The checks use this workbook’s expected values and will flag a changed extract.
