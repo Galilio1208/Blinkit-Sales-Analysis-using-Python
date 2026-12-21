@@ -1,5 +1,7 @@
 # Blinkit grocery sales and assortment review
 
+[Interactive case study](https://galilio1208.github.io/Galilio1208/cases/grocery.html) · [2-minute walkthrough](https://galilio1208.github.io/Galilio1208/cases/grocery.html#film) · [Offline dashboard](dashboard.html) · [Implementation plan and acceptance tests](IMPLEMENTATION.md)
+
 [![Verify analysis](https://github.com/Galilio1208/Blinkit-Sales-Analysis-using-Python/actions/workflows/analysis.yml/badge.svg?branch=main)](https://github.com/Galilio1208/Blinkit-Sales-Analysis-using-Python/actions/workflows/analysis.yml) · [Portfolio](https://galilio1208.github.io/Galilio1208/)
 
 **[Saurabh Malik](https://github.com/Galilio1208)** · [Executed notebook](Blinkit_Sales_Analysis.ipynb) · [Source workbook](BlinkIT%20Grocery%20Data.xlsx) · [Tier results](outputs/tier_comparison.csv) · [Category results](outputs/category_comparison.csv)
@@ -7,6 +9,12 @@
 **Should Tier 3 get a wider assortment?** Hold that decision. Tier 3 leads Tier 1 by 40.35% on the sum of `Sales`. It also has four outlets to Tier 1’s three and 962 more listings. When each tier gets the same product mix and each product counts equally, all three averages round to 140.63.
 
 ![Tier 3 has 3,350 listings against 2,388 in Tier 1. All tiers average 140.63 on the same 1,259 products.](Images/tier_comparison.png)
+
+## Explore the decision
+
+Try **Supermarket Type1** and exclude OUT013. The comparison loses its only Tier 3 outlet. Across all formats, excluding one outlet at a time moves the matched Tier 3 minus Tier 1 gap from −0.0288 to +0.0111.
+
+Download the HTML file and open it locally to use the dashboard offline. Run `python refresh_dashboard.py` after rebuilding the analysis, then `python refresh_dashboard.py --check` and `python -m unittest -v` to verify the report.
 
 ## What explains the difference?
 

@@ -25,3 +25,5 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check -r requirements.txt
           python -m jupyter nbconvert --execute --to notebook --output=/tmp/reproduced.ipynb Blinkit_Sales_Analysis.ipynb
+          python -m unittest -v test_dashboard
+          python refresh_dashboard.py --check
